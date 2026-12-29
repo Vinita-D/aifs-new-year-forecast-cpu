@@ -1,4 +1,5 @@
-# Running ECMWF's AI weather model AIFS on CPUs: a New Year's Eve forecast
+# Running ECMWF's AI weather model AIFS on HPC: 
+# Comparing New Year's Eve forecast
 
 Model: **AIFS Single 2.0**, ECMWF's machine-learning weather model, run **without a GPU** on one CPU node
 of the University of Vienna HPC cluster (less than 200 GB memory).
