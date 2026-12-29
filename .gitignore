@@ -1,0 +1,9 @@
+aifs_output/steps/
+aifs_output/maps/
+aifs_output/ecmwf_cache/
+aifs_output/*.npz
+aifs_output/*.pkl
+.ipynb_checkpoints/
+__pycache__/
+*.log
+aifs_python.txt
