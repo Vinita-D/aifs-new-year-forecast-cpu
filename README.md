@@ -15,15 +15,16 @@ and below-zero temperatures in Norway and the Alps.
 Rain is expected around Ireland, along the north Atlantic coast and on the Adriatic coast of the Balkans,
 with a drier Mediterranean and most of Greece dry.
 
+## Steps 
 - **Model:** AIFS Single 2.0 (a graph neural network with a transformer processor, about 250 million parameters, PyTorch),
   run with ECMWF's `anemoi-inference`. The weights come from Hugging Face: `ecmwf/aifs-single-2.0`.
 - **Initial conditions:** ECMWF open data (IFS analysis fields, 13 pressure levels plus surface and soil fields),
-  interpolated to the model grid (N320, about 31 km). Start time: `<YYYY-MM-DD HH> UTC`.
-- **Forecast:** autoregressive 6-hour steps up to `+<NN> h`, so one model step is applied `<NN/6>` times.
-- **No GPU:** AIFS normally needs the GPU-only
+  interpolated to the model grid (N320, about 31 km). Start time: 28 December 2026, 06 UTC.
+- **Forecast:** autoregressive 6-hour steps up to +90 h, so the model is applied 15 times in a row.
+- **No GPU:** AIFS normally needs the GPU-only `flash-attn` library. `cpu_patch.py` provides a placeholder for it,
   so the checkpoint can be loaded, and switches the 16 attention layers to PyTorch's standard
-  `scaled_dot_product_attention`. The forecast is runs on one large-memory CPU node (48 cores, 400 GB RAM) as a SLURM batch job.
-- **Comparison:** the IFS forecast from the same start time, from ECMWF open data, interpolated to the same grid.
+  `scaled_dot_product_attention`. The forecast then runs on one large-memory CPU node
+  (48 cores, 400 GB RAM requested) as a SLURM batch job.
 
 
 
